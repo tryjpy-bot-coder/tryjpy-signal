@@ -1,0 +1,27 @@
+name: TRYJPY Stochastic Check
+
+on:
+  schedule:
+    # 毎日 日本時間 7:30（UTC 22:30）に実行 ※火〜土の朝に動くよう 1-5 を指定
+    - cron: '30 22 * * 1-5'
+  workflow_dispatch: # 手動テスト実行用ボタンを表示
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance pandas requests
+
+      - name: Run signal check
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python check_stoch.py
