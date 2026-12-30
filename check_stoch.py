@@ -46,3 +46,4 @@ if prev2_d > 20 and prev_d <= 20:
         requests.post(webhook_url, json={"content": msg}, timeout=10)
 else:
     print("シグナルなし（待機）")
+requests.post(os.environ["DISCORD_WEBHOOK_URL"], json={"content": "🔔 テスト通知：GitHub ActionsからDiscordへの連携は正常です！"})
